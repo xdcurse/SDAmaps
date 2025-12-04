@@ -1,0 +1,111 @@
+
+    <title>Same Day Auto Repair Locations</title>
+    <style>
+      
+      #map {
+        height: 500px;  
+        width: 100%;
+      }
+    </style>
+  </head>
+  <body>
+
+    <div id="map"></div>
+
+    <script>
+      function initMap() {
+        
+        const locations = [
+          { 
+            title: "Same Day Auto Repair - Bixby", 
+            lat: 36.0192, 
+            lng: -95.8864,
+            url: "https://samedayautorepair.com/locations/bixby/"
+          },
+          { 
+            title: "Same Day Auto Repair - Glenpool", 
+            lat: 35.9720, 
+            lng: -96.0060,
+            url: "https://samedayautorepair.com/locations/glenpool/"
+          },
+          { 
+            title: "Same Day Auto Repair - Sand Springs", 
+            lat: 36.1430, 
+            lng: -96.1260,
+            url: "https://samedayautorepair.com/locations/sand-springs/"
+          },
+          { 
+            title: "Same Day Auto Repair - Claremore", 
+            lat: 36.3127, 
+            lng: -95.6172,
+            url: "https://samedayautorepair.com/locations/claremore/"
+          },
+          { 
+            title: "Same Day Auto Repair - Owasso", 
+            lat: 36.3630, 
+            lng: -95.8200,
+            url: "https://samedayautorepair.com/locations/owasso/"
+          },
+          { 
+            title: "Same Day Auto Repair - Berryhill", 
+            lat: 36.1030, 
+            lng: -96.0680,
+            url: "https://samedayautorepair.com/locations/berryhill/"
+          },
+          { 
+            title: "Same Day Auto Repair - Southern Hills", 
+            lat: 36.0710, 
+            lng: -95.9540,
+            url: "https://samedayautorepair.com/locations/southern-hills/"
+          }
+        ];
+
+        // 
+        const map = new google.maps.Map(document.getElementById("map"), {
+          mapId: "DEMO_MAP_ID", 
+          zoom: 10, 
+          center: { lat: 36.1540, lng: -95.9928 } 
+        });
+
+        
+        const bounds = new google.maps.LatLngBounds();
+
+
+        const infoWindow = new google.maps.InfoWindow();
+
+        locations.forEach((loc) => {
+          const position = { lat: loc.lat, lng: loc.lng };
+          
+          const marker = new google.maps.Marker({
+            position: position,
+            map: map,
+            title: loc.title
+          });
+
+  
+          marker.addListener("click", () => {
+          
+             const contentString = `
+               <div style="font-family: Arial, sans-serif; padding: 10px;">
+                 <h3 style="margin: 0 0 5px;">${loc.title}</h3>
+                 <a href="${loc.url}" target="_blank" style="color: #d32f2f; text-decoration: none; font-weight: bold;">
+                   View Location Details &rarr;
+                 </a>
+               </div>
+             `;
+             infoWindow.setContent(contentString);
+             infoWindow.open(map, marker);
+          });
+
+  
+          bounds.extend(position);
+        });
+
+       
+        map.fitBounds(bounds);
+      }
+    </script>
+
+    <script
+     <script src="https://cdn.jsdelivr.net/gh/somanchiu/Keyless-Google-Maps-API@v7.1/mapsJavaScriptAPI.js"
+    async defer></script>
